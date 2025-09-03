@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Gems Digital Business Card</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .card-container {
+            max-width: 400px;
+            width: 100%;
+            perspective: 1000px;
+        }
+
+        .card-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+
+        .selector-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            font-weight: 500;
+        }
+
+        .selector-btn:hover,
+        .selector-btn.active {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            transform: rotateY(0deg);
+            transition: all 0.6s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-5px) rotateY(5deg);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .profile-section {
+            margin-bottom: 30px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .logo {
+            width: 150px;
+            height: auto;
+            margin-bottom: 20px;
+        }
+
+        .profile-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background-size: cover;
+            background-position: center 40%;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.05) rotate(5deg);
+        }
+
+        .name {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            background: linear-gradient(45deg, #2c3e50, #3498db);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .title {
+            font-size: 16px;
+            color: #7f8c8d;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .company {
+            font-size: 18px;
+            color: #8B6232;
+            font-weight: 600;
+        }
+
+        .contact-section {
+            margin-top: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            padding: 12px 20px;
+            background: rgba(52, 152, 219, 0.1);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .contact-item:hover {
+            background: rgba(52, 152, 219, 0.2);
+            transform: translateX(5px);
+        }
+
+        .contact-icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            opacity: 0.7;
+        }
+
+        .contact-text {
+            font-size: 14px;
+            color: #34495e;
+            font-weight: 500;
+        }
+
+        .share-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .share-btn, .save-btn {
+            background: linear-gradient(45deg, #3498db, #2ecc71);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+            width: 100%;
+        }
+
+        .save-btn {
+            background: linear-gradient(45deg, #2ecc71, #f1c40f);
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.3);
+        }
+
+        .share-btn:hover, .save-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .card {
+                padding: 30px 20px;
+            }
+            
+            .name {
+                font-size: 24px;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="card-container">
+        <div class="card-selector">
+            <button class="selector-btn active" onclick="showCard('sarah')">Sarah</button>
+            <button class="selector-btn" onclick="showCard('ricardo')">Ricardo</button>
+        </div>
+
+        <div id="sarah" class="card">
+            <div class="profile-section">
+                <img src="https://i.imgur.com/hmahcrp.png" alt="Coffee Gems Logo" class="logo">
+                <div class="profile-img" style="background-image: url('https://i.imgur.com/VNvjQsY.jpeg');"></div>
+                <div class="name">Sarah Pena</div>
+                <div class="title">Chief Business Officer</div>
+                <div class="company">Coffee Gems Artisan Roasters</div>
+            </div>
+
+            <div class="contact-section">
+                <a href="mailto:sarah@coffeegems.co.uk" class="contact-item">
+                    <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                    <span class="contact-text">sarah@coffeegems.co.uk</span>
+                </a>
+
+                <a href="https://coffeegems.co.uk" target="_blank" class="contact-item">
+                    <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                    </svg>
+                    <span class="contact-text">coffeegems.co.uk</span>
+                </a>
+
+                <a href="https://www.linkedin.com/in/sarah-p-innovation" target="_blank" class="contact-item">
+                    <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                    </svg>
+                    <span class="contact-text">LinkedIn Profile</span>
+                </a>
+            </div>
+
+            <div class="share-section">
+                <button class="save-btn" onclick="saveContact('sarah')">💾 Save Contact</button>
+                <button class="share-btn" onclick="shareCard('sarah')">📱 Share Digital Card</button>
+            </div>
+        </div>
+
+        <div id="ricardo" class="card hidden">
+            <div class="profile-section">
+                <img src="https://i.imgur.com/hmahcrp.png" alt="Coffee Gems Logo" class="logo">
+                <div class="profile-img" style="background-image: url('https://i.imgur.com/7c4wG4B.jpeg');"></div>
+                <div class="name">Ricardo Pena</div>
+                <div class="title">Founder & Chief Coffee Whisperer</div>
+                <div class="company">Coffee Gems Artisan Roasters</div>
+            </div>
+
+            <div class="contact-section">
+                <a href="mailto:ricardo@coffeegems.co.uk" class="contact-item">
+                    <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                    <span class="contact-text">ricardo@coffeegems.co.uk</span>
+                </a>
+
+                <a href="https://coffeegems.co.uk" target="_blank" class="contact-item">
+                    <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                    </svg>
+                    <span class="contact-text">coffeegems.co.uk</span>
+                </a>
+
+                <a href="https://www.linkedin.com/in/ricardop-coffeegems" target="_blank" class="contact-item">
+                    <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                    </svg>
+                    <span class="contact-text">LinkedIn Profile</span>
+                </a>
+            </div>
+
+            <div class="share-section">
+                <button class="save-btn" onclick="saveContact('ricardo')">💾 Save Contact</button>
+                <button class="share-btn" onclick="shareCard('ricardo')">📱 Share Digital Card</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showCard(cardId) {
+            document.getElementById('sarah').classList.add('hidden');
+            document.getElementById('ricardo').classList.add('hidden');
+            document.getElementById(cardId).classList.remove('hidden');
+            document.querySelectorAll('.selector-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function getCardData(cardId) {
+            if (cardId === 'sarah') {
+                return {
+                    name: 'Sarah Pena',
+                    title: 'Chief Business Officer',
+                    company: 'Coffee Gems Artisan Roasters',
+                    email: 'sarah@coffeegems.co.uk',
+                    website: 'coffeegems.co.uk',
+                    linkedin: 'https://www.linkedin.com/in/sarah-p-innovation'
+                };
+            } else {
+                return {
+                    name: 'Ricardo Pena',
+                    title: 'Founder & Chief Coffee Whisperer',
+                    company: 'Coffee Gems Artisan Roasters',
+                    email: 'ricardo@coffeegems.co.uk',
+                    website: 'coffeegems.co.uk',
+                    linkedin: 'https://www.linkedin.com/in/ricardop-coffeegems'
+                };
+            }
+        }
+
+        function shareCard(cardId) {
+            const cardData = getCardData(cardId);
+            
+            if (navigator.share && navigator.canShare) {
+                navigator.share({
+                    title: `${cardData.name} - Coffee Gems Digital Business Card`,
+                    text: `Contact: ${cardData.name}\n${cardData.title} at ${cardData.company}\nEmail: ${cardData.email}\nWebsite: ${cardData.website}\nLinkedIn: ${cardData.linkedin}`,
+                    url: window.location.href
+                }).catch(err => console.log('Error sharing:', err));
+            } else {
+                const shareText = `${cardData.name}\n${cardData.title}\n${cardData.company}\n📧 ${cardData.email}\n🌐 ${cardData.website}\n💼 ${cardData.linkedin}`;
+                
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(shareText).then(() => {
+                        alert('Contact details copied to clipboard!');
+                    });
+                } else {
+                    const textArea = document.createElement('textarea');
+                    textArea.value = shareText;
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textArea);
+                    alert('Contact details copied to clipboard!');
+                }
+            }
+        }
+        
+        function saveContact(cardId) {
+            const cardData = getCardData(cardId);
+            const vcard = `BEGIN:VCARD
+VERSION:3.0
+FN:${cardData.name}
+ORG:${cardData.company}
+TITLE:${cardData.title}
+EMAIL;TYPE=internet,work:${cardData.email}
+URL:${cardData.website}
+URL:${cardData.linkedin}
+END:VCARD`;
+
+            const blob = new Blob([vcard], { type: 'text/vcard' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${cardData.name.replace(/\s/g, '_')}.vcf`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Add touch-friendly interactions for mobile
+        document.addEventListener('touchstart', function(e) {
+            if (e.target.classList.contains('contact-item')) {
+                e.target.style.transform = 'translateX(5px)';
+            }
+        });
+
+        document.addEventListener('touchend', function(e) {
+            if (e.target.classList.contains('contact-item')) {
+                setTimeout(() => {
+                    e.target.style.transform = '';
+                }, 150);
+            }
+        });
+    </script>
+</body>
+</html>
